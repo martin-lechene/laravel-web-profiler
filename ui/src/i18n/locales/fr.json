@@ -1,0 +1,176 @@
+{
+  "common": {
+    "search": "Rechercher",
+    "cancel": "Annuler",
+    "purge": "Purger",
+    "method": "Méthode",
+    "status": "Statut",
+    "url": "URL",
+    "duration": "Durée",
+    "key": "Clé",
+    "value": "Valeur",
+    "name": "Nom",
+    "path": "Chemin",
+    "time": "Temps",
+    "no_data": "Aucune donnée",
+    "ms": "ms",
+    "type": "Type",
+    "count": "Nombre",
+    "result": "Résultat",
+    "event": "Événement",
+    "user": "Utilisateur",
+    "subject": "Sujet",
+    "to": "À",
+    "from": "De",
+    "tags": "Tags",
+    "store": "Store",
+    "connection": "Connexion",
+    "entries": "entrées",
+    "usage": "Utilisation",
+    "guest": "Invité"
+  },
+  "nav": {
+    "title": "Laravel Profiler",
+    "collectors": "Collecteurs",
+    "timeline": "Chronologie",
+    "search": "Rechercher"
+  },
+  "profile_list": {
+    "auto_refresh": "Actualisation auto",
+    "purge_all": "Tout purger",
+    "purge_confirm_title": "Purger tous les profils",
+    "purge_confirm_desc": "Cette action supprimera définitivement tous les profils enregistrés. Cette action est irréversible.",
+    "search_placeholder": "Rechercher une URL...",
+    "all_methods": "Toutes les méthodes",
+    "all_statuses": "Tous les statuts",
+    "empty": "Aucun profil enregistré. Visitez quelques pages pour commencer le profilage.",
+    "token": "Jeton",
+    "date": "Date",
+    "filters": "Filtres",
+    "ip": "IP",
+    "url_contains": "L'URL contient",
+    "limit": "Limite",
+    "http_requests": "Requêtes HTTP",
+    "console_commands": "Commandes Console"
+  },
+  "profile": {
+    "failed_to_load": "Échec du chargement du profil :",
+    "not_found": "Introuvable",
+    "profile_not_found": "Profil introuvable."
+  },
+  "timeline": {
+    "request_timeline": "Chronologie de la requête",
+    "no_data": "Aucune donnée de chronologie disponible.",
+    "no_events": "Aucun événement de chronologie",
+    "category": "Catégorie",
+    "memory": "Mémoire",
+    "threshold": "Seuil",
+    "threshold_help": "(n'affiche que les événements plus longs que ce seuil)"
+  },
+  "collectors": {
+    "request": "Requête",
+    "time": "Performance",
+    "memory": "Mémoire",
+    "query": "Requêtes SQL",
+    "log": "Logs",
+    "route": "Route",
+    "event": "Événements",
+    "exception": "Exception",
+    "cache": "Cache",
+    "mail": "Mail",
+    "view": "Vues",
+    "gate": "Autorisations",
+    "http_client": "HTTP"
+  },
+  "panels": {
+    "request": {
+      "request_headers": "En-têtes de requête",
+      "response_headers": "En-têtes de réponse",
+      "cookies": "Cookies",
+      "session": "Session",
+      "route": "Route"
+    },
+    "query": {
+      "total_queries": "Total des requêtes",
+      "total_time": "Temps total",
+      "slow_queries": "Requêtes lentes",
+      "duplicates": "Doublons",
+      "sql": "SQL",
+      "backtrace": "Trace d'appels",
+      "slow": "lent",
+      "dup": "dup"
+    },
+    "log": {
+      "all_levels": "Tous les niveaux",
+      "no_entries": "Aucune entrée de log"
+    },
+    "time": {
+      "total_duration": "Durée totale"
+    },
+    "memory": {
+      "title": "Métriques mémoire",
+      "peak_usage": "Pic d'utilisation",
+      "peak_memory": "Pic mémoire",
+      "emalloc_peak": "Pic emalloc",
+      "memory_limit": "Limite mémoire",
+      "usage": "Utilisation",
+      "real_allocated": "Allocation réelle",
+      "unlimited": "Illimité",
+      "php_config": "Configuration PHP",
+      "setting": "Paramètre"
+    },
+    "route": {
+      "uri": "URI",
+      "action": "Action",
+      "methods": "Méthodes",
+      "middleware": "Middleware",
+      "route_parameters": "Paramètres de route"
+    },
+    "event": {
+      "events": "événements",
+      "unique": "uniques",
+      "listeners": "Écouteurs",
+      "total_events": "Total événements",
+      "total_duration": "Durée totale"
+    },
+    "exception": {
+      "no_exceptions": "Aucune exception enregistrée",
+      "caused_by": "Causé par",
+      "stack_trace": "Trace de la pile"
+    },
+    "cache": {
+      "hits": "Succès",
+      "misses": "Échecs",
+      "writes": "Écritures",
+      "deletes": "Suppressions",
+      "hit_ratio": "Taux de succès"
+    },
+    "mail": {
+      "no_emails": "Aucun e-mail envoyé"
+    },
+    "view": {
+      "no_views": "Aucune vue rendue",
+      "data_keys": "Clés de données"
+    },
+    "gate": {
+      "no_checks": "Aucune vérification d'autorisation lors de cette requête",
+      "ability": "Capacité",
+      "allowed": "Autorisé",
+      "denied": "Refusé"
+    },
+    "http_client": {
+      "no_requests": "Aucune requête HTTP client lors de cette requête",
+      "total_requests": "Total requêtes",
+      "total_duration": "Durée totale",
+      "errors": "Erreurs",
+      "request_headers": "En-têtes de requête",
+      "response_headers": "En-têtes de réponse"
+    }
+  },
+  "theme": {
+    "toggle": "Changer de thème ({{theme}})"
+  },
+  "language": {
+    "toggle": "Changer de langue"
+  }
+}

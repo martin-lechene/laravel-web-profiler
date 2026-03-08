@@ -1,0 +1,176 @@
+{
+  "common": {
+    "search": "Search",
+    "cancel": "Cancel",
+    "purge": "Purge",
+    "method": "Method",
+    "status": "Status",
+    "url": "URL",
+    "duration": "Duration",
+    "key": "Key",
+    "value": "Value",
+    "name": "Name",
+    "path": "Path",
+    "time": "Time",
+    "no_data": "No data",
+    "ms": "ms",
+    "type": "Type",
+    "count": "Count",
+    "result": "Result",
+    "event": "Event",
+    "user": "User",
+    "subject": "Subject",
+    "to": "To",
+    "from": "From",
+    "tags": "Tags",
+    "store": "Store",
+    "connection": "Connection",
+    "entries": "entries",
+    "usage": "Usage",
+    "guest": "Guest"
+  },
+  "nav": {
+    "title": "Laravel Profiler",
+    "collectors": "Collectors",
+    "timeline": "Timeline",
+    "search": "Search"
+  },
+  "profile_list": {
+    "auto_refresh": "Auto-refresh",
+    "purge_all": "Purge all",
+    "purge_confirm_title": "Purge all profiles",
+    "purge_confirm_desc": "This will permanently delete all stored profiles. This action cannot be undone.",
+    "search_placeholder": "Search URL...",
+    "all_methods": "All methods",
+    "all_statuses": "All statuses",
+    "empty": "No profiles recorded yet. Visit some pages to start profiling.",
+    "token": "Token",
+    "date": "Date",
+    "filters": "Filters",
+    "ip": "IP",
+    "url_contains": "URL contains",
+    "limit": "Limit",
+    "http_requests": "HTTP Requests",
+    "console_commands": "Console Commands"
+  },
+  "profile": {
+    "failed_to_load": "Failed to load profile:",
+    "not_found": "Not found",
+    "profile_not_found": "Profile not found."
+  },
+  "timeline": {
+    "request_timeline": "Request Timeline",
+    "no_data": "No timeline data available.",
+    "no_events": "No timeline events",
+    "category": "Category",
+    "memory": "Memory",
+    "threshold": "Threshold",
+    "threshold_help": "(only displays events longer than this threshold)"
+  },
+  "collectors": {
+    "request": "Request",
+    "time": "Performance",
+    "memory": "Memory",
+    "query": "Queries",
+    "log": "Logs",
+    "route": "Route",
+    "event": "Events",
+    "exception": "Exception",
+    "cache": "Cache",
+    "mail": "Mail",
+    "view": "Views",
+    "gate": "Gate",
+    "http_client": "HTTP"
+  },
+  "panels": {
+    "request": {
+      "request_headers": "Request Headers",
+      "response_headers": "Response Headers",
+      "cookies": "Cookies",
+      "session": "Session",
+      "route": "Route"
+    },
+    "query": {
+      "total_queries": "Total queries",
+      "total_time": "Total time",
+      "slow_queries": "Slow queries",
+      "duplicates": "Duplicates",
+      "sql": "SQL",
+      "backtrace": "Backtrace",
+      "slow": "slow",
+      "dup": "dup"
+    },
+    "log": {
+      "all_levels": "All levels",
+      "no_entries": "No log entries"
+    },
+    "time": {
+      "total_duration": "Total duration"
+    },
+    "memory": {
+      "title": "Memory metrics",
+      "peak_usage": "Peak usage",
+      "peak_memory": "Peak memory",
+      "emalloc_peak": "Emalloc peak",
+      "memory_limit": "Memory limit",
+      "usage": "Usage",
+      "real_allocated": "Real allocated",
+      "unlimited": "Unlimited",
+      "php_config": "PHP Configuration",
+      "setting": "Setting"
+    },
+    "route": {
+      "uri": "URI",
+      "action": "Action",
+      "methods": "Methods",
+      "middleware": "Middleware",
+      "route_parameters": "Route Parameters"
+    },
+    "event": {
+      "events": "events",
+      "unique": "unique",
+      "listeners": "Listeners",
+      "total_events": "Total events",
+      "total_duration": "Total duration"
+    },
+    "exception": {
+      "no_exceptions": "No exceptions recorded",
+      "caused_by": "Caused by",
+      "stack_trace": "Stack trace"
+    },
+    "cache": {
+      "hits": "Hits",
+      "misses": "Misses",
+      "writes": "Writes",
+      "deletes": "Deletes",
+      "hit_ratio": "Hit ratio"
+    },
+    "mail": {
+      "no_emails": "No emails sent"
+    },
+    "view": {
+      "no_views": "No views rendered",
+      "data_keys": "Data Keys"
+    },
+    "gate": {
+      "no_checks": "No authorization checks during this request",
+      "ability": "Ability",
+      "allowed": "Allowed",
+      "denied": "Denied"
+    },
+    "http_client": {
+      "no_requests": "No HTTP client requests during this request",
+      "total_requests": "Total requests",
+      "total_duration": "Total duration",
+      "errors": "Errors",
+      "request_headers": "Request headers",
+      "response_headers": "Response headers"
+    }
+  },
+  "theme": {
+    "toggle": "Toggle theme ({{theme}})"
+  },
+  "language": {
+    "toggle": "Switch language"
+  }
+}

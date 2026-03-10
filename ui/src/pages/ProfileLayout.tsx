@@ -28,6 +28,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarRail,
   SidebarSeparator,
 } from "@/components/ui/sidebar";
 
@@ -140,7 +141,7 @@ export default function ProfileLayout() {
 
   return (
     <SidebarProvider defaultOpen>
-      <Sidebar collapsible="none" variant="sidebar">
+      <Sidebar collapsible="icon" variant="sidebar">
         <SidebarHeader className="p-3">
           {/* Search profiles link */}
           <SidebarMenu>
@@ -249,6 +250,7 @@ export default function ProfileLayout() {
           </div>
         </SidebarFooter>
       </Sidebar>
+      <SidebarRail />
 
       <SidebarInset>
         <ProfileToolbar profile={profile} />

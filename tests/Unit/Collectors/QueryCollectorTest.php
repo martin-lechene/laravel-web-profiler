@@ -14,7 +14,7 @@ test('records queries', function () {
     $collector->recordQuery('SELECT * FROM users WHERE id = ?', [1], 5.0, 'mysql');
     $collector->recordQuery('SELECT * FROM posts WHERE user_id = ?', [1], 15.0, 'mysql');
 
-    $collector->collect(Request::create('/'), new Response());
+    $collector->collect(Request::create('/'), new Response);
     $data = $collector->getData();
 
     expect($data['total_count'])->toBe(2);
@@ -28,7 +28,7 @@ test('detects slow queries', function () {
     $collector->recordQuery('SELECT * FROM users', [], 5.0, 'mysql');
     $collector->recordQuery('SELECT * FROM heavy_table', [], 150.0, 'mysql');
 
-    $collector->collect(Request::create('/'), new Response());
+    $collector->collect(Request::create('/'), new Response);
     $data = $collector->getData();
 
     expect($data['slow_count'])->toBe(1);
@@ -47,7 +47,7 @@ test('detects duplicate queries', function () {
     $collector->recordQuery("SELECT * FROM users WHERE id = '1'", [], 5.0, 'mysql');
     $collector->recordQuery("SELECT * FROM posts WHERE id = '1'", [], 5.0, 'mysql');
 
-    $collector->collect(Request::create('/'), new Response());
+    $collector->collect(Request::create('/'), new Response);
     $data = $collector->getData();
 
     expect($data['duplicate_count'])->toBeGreaterThan(0);
@@ -57,7 +57,7 @@ test('toolbar data returns summary', function () {
     $collector = new QueryCollector(['slow_threshold' => 100, 'backtrace' => false]);
 
     $collector->recordQuery('SELECT 1', [], 1.0, 'mysql');
-    $collector->collect(Request::create('/'), new Response());
+    $collector->collect(Request::create('/'), new Response);
 
     $toolbar = $collector->getToolbarData();
 
@@ -69,7 +69,7 @@ test('reset clears all data', function () {
     $collector = new QueryCollector(['backtrace' => false]);
 
     $collector->recordQuery('SELECT 1', [], 1.0, 'mysql');
-    $collector->collect(Request::create('/'), new Response());
+    $collector->collect(Request::create('/'), new Response);
 
     $collector->reset();
 

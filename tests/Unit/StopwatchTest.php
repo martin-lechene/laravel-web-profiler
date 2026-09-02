@@ -4,7 +4,7 @@ use DevAubree\Profiler\Stopwatch\Stopwatch;
 use DevAubree\Profiler\Stopwatch\StopwatchEvent;
 
 test('can start and stop a stopwatch event', function () {
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
 
     $event = $stopwatch->start('test');
     usleep(10_000); // 10ms
@@ -16,7 +16,7 @@ test('can start and stop a stopwatch event', function () {
 });
 
 test('can lap a stopwatch event', function () {
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
 
     $stopwatch->start('test');
     usleep(5_000);
@@ -29,7 +29,7 @@ test('can lap a stopwatch event', function () {
 });
 
 test('can get all events', function () {
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
 
     $stopwatch->start('event1');
     $stopwatch->start('event2');
@@ -42,7 +42,7 @@ test('can get all events', function () {
 });
 
 test('isStarted returns correct state', function () {
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
 
     expect($stopwatch->isStarted('test'))->toBeFalse();
 
@@ -54,17 +54,17 @@ test('isStarted returns correct state', function () {
 });
 
 test('throws exception when stopping unstarted event', function () {
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
     $stopwatch->stop('nonexistent');
 })->throws(RuntimeException::class);
 
 test('throws exception when getting nonexistent event', function () {
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
     $stopwatch->getEvent('nonexistent');
 })->throws(RuntimeException::class);
 
 test('reset clears all events', function () {
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
     $stopwatch->start('test');
     $stopwatch->stop('test');
 
@@ -73,7 +73,7 @@ test('reset clears all events', function () {
 });
 
 test('event is json serializable', function () {
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
     $stopwatch->start('test', 'category');
     usleep(5_000);
     $stopwatch->stop('test');
@@ -84,6 +84,6 @@ test('event is json serializable', function () {
     expect($json)->not->toBeFalse();
 
     $data = json_decode($json, true);
-    expect($data)->toHaveKeys(['category', 'duration', 'memory', 'periods']);
+    expect($data)->toHaveKeys(['category', 'duration_ms', 'memory', 'periods']);
     expect($data['category'])->toBe('category');
 });

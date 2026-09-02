@@ -39,7 +39,7 @@ final class ProfilerMiddleware
         $response->headers->set('X-Debug-Token', $token);
         $response->headers->set(
             'X-Debug-Token-Link',
-            url(config('profiler.path', '_profiler') . '/' . $token)
+            url(config('profiler.path', '_profiler').'/'.$token)
         );
 
         if (

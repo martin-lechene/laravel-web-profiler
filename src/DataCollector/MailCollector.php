@@ -8,7 +8,7 @@ use DevAubree\Profiler\Contracts\ToolbarAwareInterface;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class MailCollector extends DataCollector implements DataCollectorInterface, ToolbarAwareInterface, PanelAwareInterface
+class MailCollector extends DataCollector implements DataCollectorInterface, PanelAwareInterface, ToolbarAwareInterface
 {
     private array $messages = [];
 

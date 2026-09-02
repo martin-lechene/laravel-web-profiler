@@ -10,7 +10,7 @@ use DevAubree\Profiler\Contracts\ToolbarAwareInterface;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-final class MemoryCollector extends DataCollector implements LateDataCollectorInterface, ToolbarAwareInterface, PanelAwareInterface
+final class MemoryCollector extends DataCollector implements LateDataCollectorInterface, PanelAwareInterface, ToolbarAwareInterface
 {
     public function getName(): string
     {

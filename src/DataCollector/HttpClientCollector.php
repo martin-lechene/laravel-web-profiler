@@ -8,7 +8,7 @@ use DevAubree\Profiler\Contracts\ToolbarAwareInterface;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class HttpClientCollector extends DataCollector implements DataCollectorInterface, ToolbarAwareInterface, PanelAwareInterface
+class HttpClientCollector extends DataCollector implements DataCollectorInterface, PanelAwareInterface, ToolbarAwareInterface
 {
     private array $requests = [];
 
@@ -30,8 +30,8 @@ class HttpClientCollector extends DataCollector implements DataCollectorInterfac
             'url' => $url,
             'status_code' => $statusCode,
             'duration' => round($durationMs, 2),
-            'request_headers' => $requestHeaders,
-            'response_headers' => $responseHeaders,
+            'request_headers' => $this->filterSensitiveHeaders($requestHeaders),
+            'response_headers' => $this->filterSensitiveHeaders($responseHeaders),
         ];
     }
 

@@ -20,9 +20,10 @@ use DevAubree\Profiler\DataCollector\RequestCollector;
 use DevAubree\Profiler\DataCollector\RouteCollector;
 use DevAubree\Profiler\DataCollector\TimeCollector;
 use DevAubree\Profiler\DataCollector\ViewCollector;
+use DevAubree\Profiler\Http\Middleware\ProfilerGuard;
 use DevAubree\Profiler\Middleware\ProfilerMiddleware;
-use DevAubree\Profiler\Storage\FileProfilerStorage;
 use DevAubree\Profiler\Stopwatch\Stopwatch;
+use DevAubree\Profiler\Storage\FileProfilerStorage;
 use DevAubree\Profiler\Toolbar\ToolbarInjector;
 use Illuminate\Cache\Events\CacheHit;
 use Illuminate\Cache\Events\CacheMissed;
@@ -31,11 +32,9 @@ use Illuminate\Cache\Events\KeyWritten;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Http\Events\RequestHandled;
-use Illuminate\Http\Client\Events\ConnectionFailed;
 use Illuminate\Http\Client\Events\ResponseReceived;
 use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Mail\Events\MessageSending;
-use Illuminate\Mail\Events\MessageSent;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
@@ -45,12 +44,12 @@ class ProfilerServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/profiler.php', 'profiler');
+        $this->mergeConfigFrom(__DIR__.'/../config/profiler.php', 'profiler');
 
-        if (! $this->isEnabled()) {
-            return;
-        }
-
+        // Container bindings are always registered so the profiler can be
+        // enabled through runtime config after registration (tests, dynamic
+        // hosts). Only the *activation* (routes, middleware, listeners) is
+        // gated in boot() below and by the route guard.
         $this->app->singleton(Stopwatch::class);
 
         $this->app->singleton(ProfilerStorageInterface::class, function ($app) {
@@ -85,8 +84,10 @@ class ProfilerServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->publishes([
-            __DIR__ . '/../config/profiler.php' => config_path('profiler.php'),
+            __DIR__.'/../config/profiler.php' => config_path('profiler.php'),
         ], 'profiler-config');
+
+        $this->registerRouteGuard();
 
         if (! $this->isEnabled()) {
             return;
@@ -98,15 +99,32 @@ class ProfilerServiceProvider extends ServiceProvider
         $this->registerCommands();
     }
 
+    /**
+     * Register the route middleware used to hard-gate profiler endpoints.
+     * Even if a host flips 'profiler.enabled' on in a forbidden environment,
+     * the SPA/API routes answer with 404.
+     */
+    private function registerRouteGuard(): void
+    {
+        $this->app['router']->aliasMiddleware('profiler.guard', ProfilerGuard::class);
+    }
+
     private function isEnabled(): bool
     {
         if (! config('profiler.enabled', false)) {
             return false;
         }
 
+        $environment = $this->app->environment();
+
+        // Explicit kill-switch for dangerous environments.
+        if (in_array($environment, config('profiler.forbidden_environments', ['production']), true)) {
+            return false;
+        }
+
         $environments = config('profiler.environments', ['local', 'testing']);
 
-        return in_array($this->app->environment(), $environments, true);
+        return in_array($environment, $environments, true);
     }
 
     private function registerCollectors(): void
@@ -130,8 +148,8 @@ class ProfilerServiceProvider extends ServiceProvider
 
     private function registerRoutes(): void
     {
-        $this->loadRoutesFrom(__DIR__ . '/../routes/api.php');
-        $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../routes/api.php');
+        $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
     }
 
     private function registerMiddleware(): void
@@ -235,7 +253,7 @@ class ProfilerServiceProvider extends ServiceProvider
                 $this->app->make(GateCollector::class)->recordCheck(
                     $ability,
                     (bool) $result,
-                    $user ? get_class($user) . ':' . ($user->getKey() ?? '?') : null,
+                    $user ? get_class($user).':'.($user->getKey() ?? '?') : null,
                     $arguments ?? [],
                 );
             });

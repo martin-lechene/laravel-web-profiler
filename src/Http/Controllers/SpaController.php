@@ -25,14 +25,15 @@ class SpaController extends Controller
     {
         // Serve static assets from dist/ if the path matches a real file
         if ($any !== null) {
-            $distDir = dirname(__DIR__, 3) . '/resources/dist';
-            $assetPath = $distDir . '/' . ltrim($any, '/');
+            $distDir = dirname(__DIR__, 3).'/resources/dist';
+            $assetPath = $distDir.'/'.ltrim($any, '/');
 
-            // Prevent directory traversal
+            // Prevent directory traversal: the resolved path must live inside
+            // the dist directory (with a directory boundary).
             $realDist = realpath($distDir);
             $realAsset = realpath($assetPath);
 
-            if ($realAsset !== false && str_starts_with($realAsset, $realDist) && is_file($realAsset)) {
+            if ($realDist !== false && $realAsset !== false && $this->isInside($realAsset, $realDist) && is_file($realAsset)) {
                 $ext = strtolower(pathinfo($realAsset, PATHINFO_EXTENSION));
                 $mime = self::MIME_TYPES[$ext] ?? 'application/octet-stream';
 
@@ -41,6 +42,7 @@ class SpaController extends Controller
                     200,
                     [
                         'Content-Type' => $mime,
+                        'X-Content-Type-Options' => 'nosniff',
                         'Cache-Control' => str_contains($any, 'assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
                     ]
                 );
@@ -48,7 +50,7 @@ class SpaController extends Controller
         }
 
         // Serve the SPA index.html for all other paths
-        $distPath = dirname(__DIR__, 3) . '/resources/dist/index.html';
+        $distPath = dirname(__DIR__, 3).'/resources/dist/index.html';
 
         if (! file_exists($distPath)) {
             return new Response(
@@ -60,8 +62,8 @@ class SpaController extends Controller
 
         $html = file_get_contents($distPath);
 
-        $basePath = '/' . trim(config('profiler.path', '_profiler'), '/') . '/';
-        $apiBase = $basePath . 'api';
+        $basePath = '/'.trim(config('profiler.path', '_profiler'), '/').'/';
+        $apiBase = $basePath.'api';
 
         $script = sprintf(
             '<script>window.__PROFILER_BASE__=%s;window.__PROFILER_API__=%s;</script>',
@@ -69,8 +71,19 @@ class SpaController extends Controller
             json_encode($apiBase)
         );
 
-        $html = str_replace('<head>', '<head>' . $script, $html);
+        $html = str_replace('<head>', '<head>'.$script, $html);
 
-        return new Response($html, 200, ['Content-Type' => 'text/html']);
+        return new Response($html, 200, [
+            'Content-Type' => 'text/html',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    /**
+     * Ensure $path is strictly inside $root (with directory boundary).
+     */
+    private function isInside(string $path, string $root): bool
+    {
+        return str_starts_with($path, rtrim($root, '/'.DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR);
     }
 }

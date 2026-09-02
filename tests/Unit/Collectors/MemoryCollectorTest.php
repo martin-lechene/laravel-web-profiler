@@ -5,9 +5,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 test('collects memory data in lateCollect', function () {
-    $collector = new MemoryCollector();
+    $collector = new MemoryCollector;
 
-    $collector->collect(Request::create('/'), new Response());
+    $collector->collect(Request::create('/'), new Response);
     expect($collector->getData())->toBeEmpty();
 
     $collector->lateCollect();
@@ -18,7 +18,7 @@ test('collects memory data in lateCollect', function () {
 });
 
 test('toolbar data returns peak memory', function () {
-    $collector = new MemoryCollector();
+    $collector = new MemoryCollector;
     $collector->lateCollect();
 
     $toolbar = $collector->getToolbarData();

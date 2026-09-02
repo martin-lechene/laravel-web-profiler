@@ -15,27 +15,34 @@ class ToolbarInjector
             return;
         }
 
-        $basePath = '/' . trim(config('profiler.path', '_profiler'), '/');
+        $basePath = '/'.trim(config('profiler.path', '_profiler'), '/');
         $toolbarJs = $this->getToolbarScript();
-        $apiUrl = $basePath . '/api/toolbar/' . $token;
-        $profileUrl = $basePath . '/' . $token;
+        $apiUrl = $basePath.'/api/toolbar/'.$token;
+        $profileUrl = $basePath.'/'.$token;
 
         $injection = <<<HTML
 
         <!-- Laravel Profiler Toolbar -->
         <script>
         (function() {
-            window.__PROFILER_TOKEN__ = "{$token}";
-            window.__PROFILER_API_URL__ = "{$apiUrl}";
-            window.__PROFILER_URL__ = "{$profileUrl}";
-            window.__PROFILER_BASE_PATH__ = "{$basePath}";
+            window.__PROFILER_TOKEN__ = {{ token }};
+            window.__PROFILER_API_URL__ = {{ apiUrl }};
+            window.__PROFILER_URL__ = {{ profileUrl }};
+            window.__PROFILER_BASE_PATH__ = {{ basePath }};
         })();
         </script>
         <script>{$toolbarJs}</script>
         <profiler-toolbar></profiler-toolbar>
         HTML;
 
-        $response->setContent(str_replace('</body>', $injection . "\n</body>", $content));
+        $injection = strtr($injection, [
+            '{{ token }}' => json_encode($token),
+            '{{ apiUrl }}' => json_encode($apiUrl),
+            '{{ profileUrl }}' => json_encode($profileUrl),
+            '{{ basePath }}' => json_encode($basePath),
+        ]);
+
+        $response->setContent(str_replace('</body>', $injection."\n</body>", $content));
     }
 
     public function canInject(SymfonyResponse $response): bool
@@ -68,7 +75,7 @@ class ToolbarInjector
 
     private function getToolbarScript(): string
     {
-        $path = dirname(__DIR__, 2) . '/resources/toolbar/toolbar.js';
+        $path = dirname(__DIR__, 2).'/resources/toolbar/toolbar.js';
 
         if (! file_exists($path)) {
             return '/* Toolbar script not found */';

@@ -10,7 +10,7 @@ use DevAubree\Profiler\Stopwatch\Stopwatch;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-final class TimeCollector extends DataCollector implements ToolbarAwareInterface, PanelAwareInterface
+final class TimeCollector extends DataCollector implements PanelAwareInterface, ToolbarAwareInterface
 {
     public function __construct(
         private readonly Stopwatch $stopwatch,

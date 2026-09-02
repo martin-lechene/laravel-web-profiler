@@ -4,7 +4,7 @@ use DevAubree\Profiler\Profile;
 use DevAubree\Profiler\Storage\FileProfilerStorage;
 
 beforeEach(function () {
-    $this->storagePath = sys_get_temp_dir() . '/profiler-storage-test-' . uniqid();
+    $this->storagePath = sys_get_temp_dir().'/profiler-storage-test-'.uniqid();
     $this->storage = new FileProfilerStorage($this->storagePath, [
         'max_profiles' => 10,
         'expiration' => 86400,
@@ -81,7 +81,7 @@ test('can find profiles filtered by status code', function () {
 
 test('find respects limit', function () {
     for ($i = 0; $i < 5; $i++) {
-        $this->storage->write(createProfile('token' . $i));
+        $this->storage->write(createProfile('token'.$i));
     }
 
     $results = $this->storage->find([], 3);
@@ -108,10 +108,10 @@ test('purge removes all profiles', function () {
 });
 
 test('profiles are sharded in subdirectories', function () {
-    $token = 'ab' . str_repeat('c', 30);
+    $token = 'ab'.str_repeat('c', 30);
     $this->storage->write(createProfile($token));
 
-    $expectedPath = $this->storagePath . '/a/b/' . $token . '.json';
+    $expectedPath = $this->storagePath.'/a/b/'.$token.'.json';
     expect(file_exists($expectedPath))->toBeTrue();
 });
 

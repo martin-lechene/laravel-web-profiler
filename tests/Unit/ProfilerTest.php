@@ -31,7 +31,7 @@ function createMockCollector(string $name, array $data = []): DataCollector
 
 test('can add collectors', function () {
     $storage = Mockery::mock(ProfilerStorageInterface::class);
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
     $profiler = new Profiler($storage, $stopwatch);
 
     $profiler->add(createMockCollector('test'));
@@ -44,7 +44,7 @@ test('collect gathers data from all collectors', function () {
     $storage = Mockery::mock(ProfilerStorageInterface::class);
     $storage->shouldReceive('write')->once()->andReturnTrue();
 
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
     $profiler = new Profiler($storage, $stopwatch);
 
     $profiler->add(createMockCollector('time', ['duration_ms' => 100.0]));
@@ -71,7 +71,7 @@ test('save writes to storage', function () {
         ->with(Mockery::type(Profile::class))
         ->andReturnTrue();
 
-    $stopwatch = new Stopwatch();
+    $stopwatch = new Stopwatch;
     $profiler = new Profiler($storage, $stopwatch);
 
     $request = Request::create('/test');

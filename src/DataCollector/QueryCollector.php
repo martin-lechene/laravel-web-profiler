@@ -9,7 +9,7 @@ use DevAubree\Profiler\Contracts\ToolbarAwareInterface;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-final class QueryCollector extends DataCollector implements ToolbarAwareInterface, PanelAwareInterface
+final class QueryCollector extends DataCollector implements PanelAwareInterface, ToolbarAwareInterface
 {
     /** @var array<int, array<string, mixed>> */
     private array $queries = [];
@@ -125,8 +125,8 @@ final class QueryCollector extends DataCollector implements ToolbarAwareInterfac
             $value = match (true) {
                 is_null($binding) => 'NULL',
                 is_bool($binding) => $binding ? '1' : '0',
-                is_string($binding) => "'" . addslashes($binding) . "'",
-                $binding instanceof \DateTimeInterface => "'" . $binding->format('Y-m-d H:i:s') . "'",
+                is_string($binding) => "'".addslashes($binding)."'",
+                $binding instanceof \DateTimeInterface => "'".$binding->format('Y-m-d H:i:s')."'",
                 default => (string) $binding,
             };
 
@@ -160,7 +160,7 @@ final class QueryCollector extends DataCollector implements ToolbarAwareInterfac
     private function filterBacktrace(array $backtrace): array
     {
         $appPath = defined('LARAVEL_BASE_PATH') ? LARAVEL_BASE_PATH : (base_path() ?? '');
-        $vendorPath = $appPath . '/vendor';
+        $vendorPath = $appPath.'/vendor';
 
         $filtered = array_filter(
             $backtrace,

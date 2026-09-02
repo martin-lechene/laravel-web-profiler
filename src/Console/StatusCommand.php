@@ -45,10 +45,10 @@ class StatusCommand extends Command
 
         $this->newLine();
         $this->line('  <fg=cyan>Collectors</>');
-        $this->line('  Enabled:  <fg=green>' . implode(', ', $enabledCollectors) . '</>');
+        $this->line('  Enabled:  <fg=green>'.implode(', ', $enabledCollectors).'</>');
 
         if (! empty($disabledCollectors)) {
-            $this->line('  Disabled: <fg=yellow>' . implode(', ', $disabledCollectors) . '</>');
+            $this->line('  Disabled: <fg=yellow>'.implode(', ', $disabledCollectors).'</>');
         }
 
         $this->newLine();
@@ -59,14 +59,14 @@ class StatusCommand extends Command
     private function formatDuration(int $seconds): string
     {
         if ($seconds >= 86400) {
-            return round($seconds / 86400, 1) . ' days';
+            return round($seconds / 86400, 1).' days';
         }
 
         if ($seconds >= 3600) {
-            return round($seconds / 3600, 1) . ' hours';
+            return round($seconds / 3600, 1).' hours';
         }
 
-        return round($seconds / 60, 1) . ' minutes';
+        return round($seconds / 60, 1).' minutes';
     }
 
     private function getDiskUsage(string $path): string
@@ -92,6 +92,6 @@ class StatusCommand extends Command
             $i++;
         }
 
-        return round($size, 2) . ' ' . $units[$i];
+        return round($size, 2).' '.$units[$i];
     }
 }

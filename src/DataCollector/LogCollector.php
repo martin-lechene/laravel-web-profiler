@@ -9,7 +9,7 @@ use DevAubree\Profiler\Contracts\ToolbarAwareInterface;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-final class LogCollector extends DataCollector implements ToolbarAwareInterface, PanelAwareInterface
+final class LogCollector extends DataCollector implements PanelAwareInterface, ToolbarAwareInterface
 {
     private const LEVEL_PRIORITY = [
         'emergency' => 8,
@@ -43,7 +43,7 @@ final class LogCollector extends DataCollector implements ToolbarAwareInterface,
         $this->logs[] = [
             'level' => strtolower($level),
             'message' => $message,
-            'context' => $context,
+            'context' => $this->maskSensitive($context),
             'time' => microtime(true),
         ];
 

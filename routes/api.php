@@ -3,7 +3,8 @@
 use DevAubree\Profiler\Http\Controllers\ProfilerController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix(config('profiler.path', '_profiler') . '/api')
+Route::middleware('profiler.guard')
+    ->prefix(config('profiler.path', '_profiler').'/api')
     ->name('profiler.api.')
     ->group(function () {
         Route::get('/profiles', [ProfilerController::class, 'index'])->name('profiles.index');

@@ -18,7 +18,7 @@ abstract class TestCase extends BaseTestCase
     {
         $app['config']->set('profiler.enabled', true);
         $app['config']->set('profiler.environments', ['testing']);
-        $app['config']->set('profiler.storage.path', sys_get_temp_dir() . '/profiler-tests-' . uniqid());
+        $app['config']->set('profiler.storage.path', sys_get_temp_dir().'/profiler-tests-'.uniqid());
     }
 
     protected function tearDown(): void
@@ -48,7 +48,7 @@ abstract class TestCase extends BaseTestCase
                 continue;
             }
 
-            $path = $dir . '/' . $item;
+            $path = $dir.'/'.$item;
             is_dir($path) ? $this->deleteDirectory($path) : unlink($path);
         }
 

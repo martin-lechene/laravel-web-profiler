@@ -17,7 +17,7 @@ final class FileProfilerStorage implements ProfilerStorageInterface
         private readonly string $path,
         private readonly array $config = [],
     ) {
-        $this->indexFile = rtrim($this->path, '/') . '/index.csv';
+        $this->indexFile = rtrim($this->path, '/').'/index.csv';
     }
 
     public function write(Profile $profile): bool
@@ -49,6 +49,10 @@ final class FileProfilerStorage implements ProfilerStorageInterface
 
     public function read(string $token): ?Profile
     {
+        if (! $this->isValidToken($token)) {
+            return null;
+        }
+
         $filePath = $this->getProfilePath($token);
 
         if (! file_exists($filePath)) {
@@ -134,15 +138,29 @@ final class FileProfilerStorage implements ProfilerStorageInterface
 
     private function getProfilePath(string $token): string
     {
+        if (! $this->isValidToken($token)) {
+            throw new RuntimeException('Invalid profile token.');
+        }
+
         $a = $token[0] ?? '0';
         $b = $token[1] ?? '0';
 
         return sprintf('%s/%s/%s/%s.json', rtrim($this->path, '/'), $a, $b, $token);
     }
 
+    /**
+     * Tokens are alphanumeric (generated as hex, or hand-picked in tests).
+     * Anything else (path separators, dots, null bytes) is rejected so it can
+     * never escape the storage directory.
+     */
+    private function isValidToken(string $token): bool
+    {
+        return $token !== '' && strlen($token) <= 64 && preg_match('/^[A-Za-z0-9_-]+$/', $token) === 1;
+    }
+
     private function prependToIndex(Profile $profile): void
     {
-        $line = implode(',', [
+        $line = $this->csvLine([
             $profile->token,
             $profile->ip,
             $profile->method,
@@ -150,7 +168,7 @@ final class FileProfilerStorage implements ProfilerStorageInterface
             (string) $profile->statusCode,
             (string) $profile->time,
             (string) $profile->duration,
-        ]) . "\n";
+        ])."\n";
 
         if (! file_exists($this->indexFile)) {
             file_put_contents($this->indexFile, $line);
@@ -160,7 +178,7 @@ final class FileProfilerStorage implements ProfilerStorageInterface
 
         // Prepend to existing file
         $existing = file_get_contents($this->indexFile);
-        file_put_contents($this->indexFile, $line . ($existing ?: ''));
+        file_put_contents($this->indexFile, $line.($existing ?: ''));
     }
 
     /**
@@ -168,7 +186,7 @@ final class FileProfilerStorage implements ProfilerStorageInterface
      */
     private function parseIndexLine(string $line): ?array
     {
-        $parts = str_getcsv($line);
+        $parts = str_getcsv($line, escape: '');
 
         if (count($parts) < 7) {
             return null;
@@ -272,8 +290,22 @@ final class FileProfilerStorage implements ProfilerStorageInterface
         }
 
         if ($removed > 0) {
-            file_put_contents($this->indexFile, implode("\n", $kept) . (count($kept) > 0 ? "\n" : ''));
+            file_put_contents($this->indexFile, implode("\n", $kept).(count($kept) > 0 ? "\n" : ''));
         }
+    }
+
+    /**
+     * @param  array<int, string>  $fields
+     */
+    private function csvLine(array $fields): string
+    {
+        $stream = fopen('php://temp', 'r+');
+        fputcsv($stream, $fields, escape: '');
+        rewind($stream);
+        $line = stream_get_contents($stream);
+        fclose($stream);
+
+        return rtrim((string) $line, "\n");
     }
 
     private function ensureDirectory(): void
@@ -302,7 +334,7 @@ final class FileProfilerStorage implements ProfilerStorageInterface
                 continue;
             }
 
-            $itemPath = $dir . '/' . $item;
+            $itemPath = $dir.'/'.$item;
 
             if (is_dir($itemPath)) {
                 $this->deleteDirectory($itemPath);

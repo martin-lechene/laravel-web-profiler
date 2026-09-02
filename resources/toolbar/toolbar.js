@@ -101,13 +101,22 @@ class ProfilerToolbar extends HTMLElement {
     container.innerHTML = this._subRequests
       .map(
         (r) => `
-      <a href="${window.__PROFILER_BASE_PATH__}/${r.token}" target="_blank" class="sf-toolbar-ajax-item">
+      <a href="${window.__PROFILER_BASE_PATH__}/${this._esc(r.token)}" target="_blank" class="sf-toolbar-ajax-item">
         <span class="sf-toolbar-status sf-toolbar-status-${Math.floor(r.status / 100)}xx">${r.status}</span>
-        <span class="sf-toolbar-ajax-url">${this._truncate(r.url, 50)}</span>
+        <span class="sf-toolbar-ajax-url">${this._esc(this._truncate(r.url, 50))}</span>
       </a>
     `,
       )
       .join("");
+  }
+
+  _esc(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   _updateAll(selector, updater) {
@@ -600,7 +609,7 @@ class ProfilerToolbar extends HTMLElement {
 
         <!-- Right side -->
         <div class="sf-toolbar-right">
-          <a href="${profileUrl}" target="_blank" class="sf-toolbar-link" title="Open profiler">
+          <a href="${this._esc(profileUrl)}" target="_blank" class="sf-toolbar-link" title="Open profiler">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             ${token.substring(0, 6)}
           </a>

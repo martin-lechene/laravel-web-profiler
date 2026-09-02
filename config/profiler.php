@@ -26,6 +26,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Forbidden Environments
+    |--------------------------------------------------------------------------
+    |
+    | Kill-switch: even if the profiler is enabled, it never activates in
+    | these environments. This is the last line of defence against leaking
+    | profiles/routes on production hosts.
+    |
+    */
+    'forbidden_environments' => ['production', 'staging'],
+
+    /*
+    |--------------------------------------------------------------------------
     | URL Path Prefix
     |--------------------------------------------------------------------------
     |
